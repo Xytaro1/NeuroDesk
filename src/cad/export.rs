@@ -41,7 +41,12 @@ pub fn export_stl(meshes: &[(u64, GeneratedMesh)], path: &Path) -> Result<(), St
 /// Export active 3D solids to Wavefront OBJ.
 pub fn export_obj(doc: &CadDocument, meshes: &[(u64, GeneratedMesh)], path: &Path) -> Result<(), String> {
     let mut out = String::with_capacity(65_536);
-    writeln!(out, "# NeuroDesk CAD v0.1.0 Wavefront OBJ Export").unwrap();
+    writeln!(
+        out,
+        "# NeuroDesk CAD v{} Wavefront OBJ Export",
+        env!("CARGO_PKG_VERSION")
+    )
+    .unwrap();
     writeln!(out, "# Units: millimeters").unwrap();
     let mut v_offset = 1_u32;
     for (bid, mesh) in meshes {

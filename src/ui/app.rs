@@ -174,7 +174,10 @@ impl NeuroDeskApp {
             draft_2d: Draft2DInteractionState::default(),
             needs_sheet_fit: true,
             command_input: String::new(),
-            status_message: "Готово • NeuroDesk CAD v0.1.0 (Rust + OpenGL 3.3)".to_string(),
+            status_message: format!(
+                "Готово • NeuroDesk CAD v{} (Rust + OpenGL 3.3)",
+                env!("CARGO_PKG_VERSION")
+            ),
             undo_stack: Vec::new(),
             redo_stack: Vec::new(),
             last_frame_instant: Instant::now(),
@@ -1001,7 +1004,7 @@ impl NeuroDeskApp {
                     // Right-aligned mouse navigation preset selector
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         ui.label(
-                            RichText::new("v0.1.0")
+                            RichText::new(format!("v{}", env!("CARGO_PKG_VERSION")))
                                 .monospace()
                                 .size(11.0)
                                 .color(CadPalette::TEXT_MUTED),
