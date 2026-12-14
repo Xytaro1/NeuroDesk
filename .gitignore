@@ -1,0 +1,9 @@
+/target/
+**/*.rs.bk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+exports/
